@@ -10,13 +10,13 @@ $dir = "$env:LOCALAPPDATA\Programs\TITAN AI LAB"; $exe = "$dir\TITAN-AI-LAB.exe"
 $data = Join-Path $env:LOCALAPPDATA "TITAN AI LAB"
 # Nothing from the development toolchain may be reachable by the installed program.
 $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"; Remove-Item Env:PYTHONPATH, Env:PYTHONHOME, Env:VIRTUAL_ENV -ErrorAction SilentlyContinue
-$env:QT_QPA_PLATFORM = "offscreen"
+Remove-Item Env:QT_QPA_PLATFORM -ErrorAction SilentlyContinue  # the real Windows display, as for a user
 function Install { $p = Start-Process $Setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/CURRENTUSER","/TASKS=desktopicon" -Wait -PassThru; if ($p.ExitCode) { throw "exit $($p.ExitCode)" } }
 function Smoke($n) { $o = "$env:TEMP\titan-smoke-$n.json"; $p = Start-Process $exe -ArgumentList "--smoke","`"$o`"" -Wait -PassThru; if ($p.ExitCode) { throw "exit $($p.ExitCode) $(if (Test-Path $o) { Get-Content $o -Raw })" }; Get-Content $o -Raw -Encoding UTF8 | ConvertFrom-Json }
 Check "install" { Install; if (!(Test-Path $exe)) { throw "executable missing" }; "{0:N0} MB" -f ((Get-ChildItem $dir -Recurse | Measure-Object Length -Sum).Sum / 1MB) }
 Check "desktop shortcut" { if (!(Test-Path "$([Environment]::GetFolderPath('Desktop'))\TITAN AI LAB.lnk")) { throw "missing" } }
 Check "start menu" { if (!(Test-Path "$([Environment]::GetFolderPath('Programs'))\TITAN AI LAB\TITAN AI LAB.lnk")) { throw "missing" } }
-Check "first start, 19 pages, local agent" { $s = Smoke 1; if (!$s.frozen -or $s.core -ne "rust" -or @($s.pages_ms.PSObject.Properties).Count -ne 19) { throw ($s | ConvertTo-Json) }; $script:name = $s.assistant; "start $($s.startup_ms) ms, RAM $($s.rss_mb) MB"; $s | ConvertTo-Json -Depth 6 | Set-Content "test-output\smoke-windows.json" -Encoding UTF8 }
+Check "first start, 19 pages, local agent" { $s = Smoke 1; if ($s.platform -ne "windows") { throw "platform $($s.platform)" }; if (!$s.frozen -or $s.core -ne "rust" -or @($s.pages_ms.PSObject.Properties).Count -ne 19) { throw ($s | ConvertTo-Json) }; $script:name = $s.assistant; "start $($s.startup_ms) ms, RAM $($s.rss_mb) MB, display $($s.platform), font $($s.font)"; Copy-Item "$env:TEMP\titan-smoke-1.png" "test-output\screen-windows.png"; $s | ConvertTo-Json -Depth 6 | Set-Content "test-output\smoke-windows.json" -Encoding UTF8 }
 Check "database and brains created" { foreach ($f in "titan.db","brains\titan-one.db","brains\titan-two.db","brains\titan-three.db") { if (!(Test-Path "$data\$f")) { throw "$f missing in $data" } } }
 Check "restart keeps data" { $s = Smoke 2; if ($s.assistant -ne $script:name) { throw "assistant changed" } }
 Check "upgrade over existing" { Install; $s = Smoke 3; if ($s.assistant -ne $script:name) { throw "data lost" } }

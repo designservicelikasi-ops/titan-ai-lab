@@ -69,6 +69,7 @@ def main(argv: list[str] | None = None) -> int:
 def smoke(app, win, k, ready: float, out: Path) -> int:
     import json
 
+    from PySide6.QtGui import QFontInfo
     from titan import __version__
     pages, errors = {}, []
     for title in win.nav:
@@ -84,9 +85,12 @@ def smoke(app, win, k, ready: float, out: Path) -> int:
         errors.append(f"agent local : {r.error}")
     diag = k.diagnostics.run()
     errors += [f"{d['name']} : {d['detail']}" for d in diag if d["status"] == "FAIL"]
-    doc = {"version": __version__, "core": k.core.name, "frozen": bool(getattr(sys, "frozen", False)), "startup_ms": round(ready * 1000), "pages_ms": pages, "rss_mb": round(k.monitor.sample()["titan_rss"] / 1e6, 1),
+    doc = {"version": __version__, "core": k.core.name, "frozen": bool(getattr(sys, "frozen", False)), "platform": app.platformName(), "font": QFontInfo(win.font()).family(), "startup_ms": round(ready * 1000), "pages_ms": pages, "rss_mb": round(k.monitor.sample()["titan_rss"] / 1e6, 1),
            "assistant": k.settings.get("assistant_name"), "diagnostics": diag, "errors": errors}
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    win.go("Overview")
+    app.processEvents()
+    win.grab().save(str(out.with_suffix(".png")))
     win.close()
     return 1 if errors else 0
 

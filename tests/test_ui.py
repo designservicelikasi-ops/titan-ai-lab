@@ -11,7 +11,7 @@ import pytest
 pytest.importorskip("PySide6")
 from helpers import FAKE_KEY, FakeOpenRouter, skill_spec  # noqa: E402
 from PySide6.QtCore import QPoint, Qt, QThreadPool  # noqa: E402
-from PySide6.QtGui import QColor  # noqa: E402
+from PySide6.QtGui import QColor, QFontDatabase  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
@@ -164,6 +164,15 @@ def test_every_input_has_an_accessible_name(ui):
                 assert w.accessibleName(), (t, cls.__name__, w.objectName())
         for w in p.findChildren(QCheckBox):
             assert w.text()
+
+
+def test_layout_is_measured_with_real_fonts(ui):
+    families = QFontDatabase.families()
+    assert families
+    if os.name == "nt":
+        assert "Segoe UI" in families
+    m = ui.btn_approvals.fontMetrics()
+    assert m.horizontalAdvance("iiii") < m.horizontalAdvance("MMMM")  # missing fonts draw identical boxes
 
 
 @pytest.mark.parametrize("size", [(1320, 840), (1024, 700), (780, 560)])

@@ -56,3 +56,20 @@ Format : reproduction → cause → correction → preuve de retest.
 ## ISSUE-013 — Le diagnostic réseau dépendait d'un message d'erreur — CORRIGÉ
 - **Reproduction** : après ISSUE-012, trois tests en échec alors que le réseau était bien bloqué.
 - **Correction** : un serveur local réel doit ne recevoir aucune connexion. **Retest** : `test_diagnostic_notices_an_open_network` vérifie aussi que le contrôle échoue si le réseau est ouvert.
+
+## ISSUE-014 — Copie de fichiers impossible dans le bac à sable sous Linux — CORRIGÉ
+- **Reproduction** : GitHub Actions, Ubuntu, `test_sandbox_allows_ordinary_work` : `module 'os' has no attribute 'sendfile'`.
+- **Cause** : `os.sendfile` est retiré (aucun événement d'audit), mais `shutil` l'utilise sous Linux.
+- **Correction** : `shutil` copie par lecture/écriture surveillées ; `sendfile` reste interdit. **Retest** : même test, Ubuntu.
+
+## ISSUE-015 — `import zoneinfo` refusé dans le bac à sable sous Windows — CORRIGÉ
+- **Reproduction** : GitHub Actions, Windows, même test : `import of _imp halted`.
+- **Cause** : le premier appel à `sysconfig` charge `_imp` sous Windows. **Correction** : appel fait avant la fermeture ; `_imp` reste interdit.
+
+## ISSUE-016 — Tests de mise en page sans police sous Windows — CORRIGÉ
+- **Reproduction** : GitHub Actions, Windows, `test_responsive_no_clipped_button` (3 échecs), chaque caractère mesurant 13 px.
+- **Cause** : le mode sans écran de Qt ne trouve aucune police sous Windows. **Correction** : dossier de polices de Windows ; contrôle de mise en page inchangé.
+- **Retest** : `test_layout_is_measured_with_real_fonts` échoue si les polices manquent.
+
+## ISSUE-017 — L'essai d'installation ne prouvait pas l'affichage Windows — CORRIGÉ
+- **Cause** : il forçait le mode sans écran. **Correction** : affichage `windows` réel exigé, capture d'écran conservée.

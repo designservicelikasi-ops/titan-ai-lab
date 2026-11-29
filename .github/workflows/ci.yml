@@ -63,10 +63,13 @@ jobs:
   openrouter-real:
     runs-on: ubuntu-latest
     if: github.event_name == 'push'
+    env: { HAS_KEY: "${{ secrets.OPENROUTER_API_KEY != '' }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e ".[cloud,dev]"
+      - if: env.HAS_KEY != 'true'
+        run: echo "::warning title=OpenRouter chat NOT TESTED::no OPENROUTER_API_KEY secret, only the public catalogue was tested"
       - run: pytest tests/test_external.py -k openrouter -rs -p no:warnings
         env: { TITAN_TEST_OPENROUTER_KEY: "${{ secrets.OPENROUTER_API_KEY }}", TITAN_TEST_NETWORK: "1" }

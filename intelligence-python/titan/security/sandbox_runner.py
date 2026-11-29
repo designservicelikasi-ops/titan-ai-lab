@@ -135,6 +135,7 @@ def _install(policy):
     # C functions without an audit event.
     import shutil
     shutil._use_fd_functions = False
+    shutil._USE_CP_SENDFILE = False  # Linux: os.sendfile is removed below, so copies must use the audited open/read/write path.
     for mod in (os, sys.modules.get("posix"), sys.modules.get("nt")):
         for name in ("mkfifo", "mknod", "chroot", "mount", "umount2", "unshare", "setns", "memfd_create", "pidfd_open", "copy_file_range", "sendfile", "login_tty", "posix_openpt", "openpty", "fchdir", "lchmod", "fchmodat"):
             if mod is not None and hasattr(mod, name):
@@ -183,8 +184,11 @@ def main(argv):
     import re  # noqa: F401
     import runpy
     import statistics  # noqa: F401
+    import sysconfig
     import traceback
     import unittest
+    if os.name == "nt":
+        sysconfig.get_config_vars()  # the first call imports _imp, refused once the door is closed (zoneinfo needs it)
 
     params = json.loads(sys.stdin.read() or "{}") if mode == "skill" else None
     root = target if mode == "unittest" else os.path.dirname(os.path.abspath(target))
