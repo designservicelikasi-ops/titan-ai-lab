@@ -868,6 +868,16 @@ def test_diagnostics_do_not_pollute_statistics_and_detect_failures(k):
 
 
 @pytest.mark.critical
+def test_diagnostic_notices_an_open_network(k):
+    """The check must fail if the sandbox stopped blocking the network."""
+    run = k.sandbox._run
+    k.sandbox._run = lambda *a, **kw: run(*a, **{**kw, "network": True})
+    assert k.diagnostics.run(["Bac à sable"])[0]["status"] == "FAIL"
+    k.sandbox._run = run
+    assert k.diagnostics.run(["Bac à sable"])[0]["status"] == "PASS"
+
+
+@pytest.mark.critical
 def test_local_api(k):
     c = TestClient(create_app(k))
     assert c.get("/agents").status_code == 401 and c.get("/health").status_code == 200

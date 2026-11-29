@@ -52,3 +52,7 @@ Format : reproduction → cause → correction → preuve de retest.
 - **Correction** : crochet dans un espace de noms privé, types exacts, arrêt du processus en cas de violation, modules natifs retirés, descripteurs de dossiers et liens interdits, inspection statique étendue.
 - **Retest** : `test_sandbox_resists_escape` (16 attaques × 2 moteurs), `test_sandbox_allows_ordinary_work`.
 - **Risque résiduel** : métadonnées (taille, existence) lisibles ; un exploit natif reste possible.
+
+## ISSUE-013 — Le diagnostic réseau dépendait d'un message d'erreur — CORRIGÉ
+- **Reproduction** : après ISSUE-012, trois tests en échec alors que le réseau était bien bloqué.
+- **Correction** : un serveur local réel doit ne recevoir aucune connexion. **Retest** : `test_diagnostic_notices_an_open_network` vérifie aussi que le contrôle échoue si le réseau est ouvert.

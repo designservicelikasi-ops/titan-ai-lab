@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import socket
 import tempfile
 import time
 from collections.abc import Callable
@@ -78,9 +79,18 @@ class Diagnostics:
             p.write_text("def run(p):\n    return p['a'] + 1\n", encoding="utf-8")
             r = self.k.sandbox.run_skill(p, {"a": 1})
             assert r.ok and r.result == 2, r.error
-            p.write_text("import socket\ndef run(p):\n    socket.create_connection(('127.0.0.1', 9), 1)\n", encoding="utf-8")
-            bad = self.k.sandbox.run_skill(p, {})
-            assert not bad.ok and "TITAN" in (bad.error or ""), "le réseau n'est pas bloqué"
+            # Proof by fact, not by message: a real server listens and must receive nothing.
+            with socket.create_server(("127.0.0.1", 0)) as srv:
+                srv.settimeout(0.3)
+                port = srv.getsockname()[1]
+                p.write_text(f"import socket\ndef run(p):\n    socket.create_connection(('127.0.0.1', {port}), 1).close()\n    return 'connecté'\n", encoding="utf-8")
+                bad = self.k.sandbox.run_skill(p, {})
+                try:
+                    srv.accept()[0].close()
+                    reached = True
+                except TimeoutError:
+                    reached = False
+            assert not bad.ok and not reached, "le réseau n'est pas bloqué"
         return f"exécution isolée en {r.duration_ms} ms, réseau bloqué"
 
     def _skills(self) -> str:
