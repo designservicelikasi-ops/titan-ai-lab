@@ -18,7 +18,7 @@
    "name": "start menu"
   },
   {
-   "detail": "start 9691 ms, RAM 229.4 MB, display windows, font Segoe UI",
+   "detail": "start 8492 ms, RAM 229.5 MB, display windows, font Segoe UI",
    "status": "PASS",
    "name": "first start, 19 pages, local agent"
   },

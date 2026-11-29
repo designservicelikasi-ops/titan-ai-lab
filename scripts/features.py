@@ -52,5 +52,5 @@ F = [
     ("PK-1", "Application empaquetée autonome (macOS, cette machine)", False, "IMPLEMENTED", ["ext:frozen-macos"], "Non signée."),
     ("PK-2", "Installateur Windows construit et testé", True, "IMPLEMENTED", ["ext:windows-installer"], "Testé sur Windows Server 2025 (GitHub), pas sur un PC Windows 10/11 ; redémarrage du PC simulé ; non signé."),
     ("PK-3", "Version Linux construite et testée", False, "IMPLEMENTED", ["ext:linux"], "Testée sans écran sur Ubuntu 22.04 uniquement."),
-    ("GH-1", "Dépôt GitHub publié et vérifié", True, "IMPLEMENTED", ["ext:github"], "Aucune Release publiée à cette date."),
+    ("GH-1", "Dépôt GitHub publié et vérifié", True, "IMPLEMENTED", ["ext:github"], "Release v0.9.0 publiée en pré-version."),
 ]

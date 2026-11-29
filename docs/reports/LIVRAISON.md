@@ -8,7 +8,9 @@ Date : 2026-11-29. Commit testé : `2302b51`.
 - Mac M1, réseau et OpenRouter réels : 388 tests exécutés (369 Python, 19 Rust), 388 réussis, 0 ignoré.
 - GitHub Actions ([CI](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296778979)) : 360 réussis, 0 échec, 9 ignorés (services externes) sur Windows Server 2025, Ubuntu et macOS ; PostgreSQL 4/4.
 - Premier passage sur GitHub (commit `9646560`) : 5 échecs Windows, 2 échecs Ubuntu. Corrigés : ISSUE-014 à 017.
-- [Installateur Windows](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296786048) : 9 étapes sur 9.
+- [Installateur Windows](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46299190569) : 9 étapes sur 9.
+
+- Release : [v0.9.0](https://github.com/designservicelikasi-ops/titan-ai-lab/releases/tag/v0.9.0), pré-version, construite au commit `f77ebd2` (même code que `2302b51`).
 
 ## B. Développement
 
@@ -29,10 +31,10 @@ Non implémenté : reconnaissance de caractères, moteur de recherche web géné
 | Offline execution | PASS | test_brain_4 | réseau coupé dans un vrai processus |
 | PostgreSQL réel | PASS | test_pg_* | |
 | Interface | PASS | test_ui.py | chaque bouton cliqué sur 19 pages |
-| Application autonome macOS | PASS | empaquetée puis exécutée | démarrage 12471 ms (premier) / 1694 ms, RAM 214.0 Mo, 19 pages, 0 erreur, copiée hors du dépôt, sans Python |
-| Windows installer | PASS | data/windows-installer.json | machine neuve, Windows Server 2025, affichage réel : premier démarrage 9691 ms, 229,4 Mo. Pas testé sur un PC Windows 10/11 ; redémarrage du PC simulé |
+| Application autonome macOS | PASS | empaquetée puis exécutée | démarrage 13392 ms (premier) / 1677 ms, RAM 213.7 Mo, 19 pages, 0 erreur, copiée hors du dépôt, sans Python |
+| Windows installer | PASS | data/windows-installer.json | machine neuve, Windows Server 2025, affichage réel : premier démarrage 8492 ms, 229,5 Mo. Pas testé sur un PC Windows 10/11 ; redémarrage du PC simulé |
 | Linux | PASS | data/linux-smoke.json | Ubuntu 22.04 sans écran, 19 pages, 0 erreur |
-| Workflows GitHub Actions | PASS | [CI](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296778979), [installateurs](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296786048) | le job « openrouter-real » n'a testé que le catalogue |
+| Workflows GitHub Actions | PASS | [CI](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296778979), [installateurs](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46299190569) | le job « openrouter-real » n'a testé que le catalogue |
 | Security | PASS | test_foundation.py | auto-audit, pas d'audit externe |
 
 ## D. Fonctionnalités

@@ -1,6 +1,6 @@
 # Certification — TITAN AI LAB 0.9.0
 
-- Généré : 2026-11-29T19:00:55+00:00 — commit `2302b51`
+- Généré : 2026-11-29T19:32:32+00:00 — commit `f77ebd2`
 - **Verdict : CONDITIONAL PASS**
 - Version stable 1.0 autorisée : non
 
@@ -63,7 +63,7 @@ Pytest : 369 — Rust : 19. Les tests ignorés ne comptent pas comme réussis.
 | PK-1 | Application empaquetée autonome (macOS, cette machine) |  | **PASS** | 1 | 0 | 0 | 0 | Non signée. |
 | PK-2 | Installateur Windows construit et testé | oui | **PASS** | 1 | 0 | 0 | 0 | Testé sur Windows Server 2025 (GitHub), pas sur un PC Windows 10/11 ; redémarrage du PC simulé ; non signé. |
 | PK-3 | Version Linux construite et testée |  | **PASS** | 1 | 0 | 0 | 0 | Testée sans écran sur Ubuntu 22.04 uniquement. |
-| GH-1 | Dépôt GitHub publié et vérifié | oui | **PASS** | 1 | 0 | 0 | 0 | Aucune Release publiée à cette date. |
+| GH-1 | Dépôt GitHub publié et vérifié | oui | **PASS** | 1 | 0 | 0 | 0 | Release v0.9.0 publiée en pré-version. |
 
 ## Échecs
 
