@@ -1,0 +1,52 @@
+{
+  "machine": "Darwin arm64 8 cœurs 8 Go",
+  "core": "rust",
+  "kernel_start_ms": 27,
+  "rss_mb_idle": 74.8,
+  "local_answer_ms_p95": 44.7,
+  "route_ms_p95": 0.9,
+  "memory_search_ms_p95": 1.4,
+  "brain_search_5000_ms_p95": 4.2,
+  "cpu_percent_idle": 0.0,
+  "eight_parallel_local_tasks_ms": 110,
+  "rss_mb_after_load": 80.8,
+  "index_300_files_ms": 117,
+  "storage_mb": 10.2,
+  "desktop": {
+    "startup_ms": 1632,
+    "rss_mb_all_pages_open": 229.1,
+    "slowest_page_ms": 67.8
+  },
+  "targets": {
+    "kernel_start_ms": {
+      "target": 3000,
+      "measured": 27,
+      "met": true
+    },
+    "local_answer_ms_p95": {
+      "target": 400,
+      "measured": 44.7,
+      "met": true
+    },
+    "memory_search_ms_p95": {
+      "target": 50,
+      "measured": 1.4,
+      "met": true
+    },
+    "brain_search_5000_ms_p95": {
+      "target": 100,
+      "measured": 4.2,
+      "met": true
+    },
+    "rss_mb_idle": {
+      "target": 300,
+      "measured": 74.8,
+      "met": true
+    },
+    "route_ms_p95": {
+      "target": 50,
+      "measured": 0.9,
+      "met": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "simulated_api": true,
+  "tasks": 5,
+  "before": {
+    "api_calls": 5,
+    "success": 5,
+    "verified": 0,
+    "avg_ms": 1.2
+  },
+  "after": {
+    "api_calls": 0,
+    "success": 5,
+    "verified": 5,
+    "avg_ms": 38.8
+  }
+}
