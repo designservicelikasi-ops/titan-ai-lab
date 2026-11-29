@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "code": "import os\ndef f(x):\n    if x and x > 1:\n        return 1\n"
+    },
+    "expect": {
+      "valid": true,
+      "imports": [
+        "os"
+      ],
+      "functions": [
+        {
+          "name": "f",
+          "complexity": 3,
+          "documented": false
+        }
+      ]
+    }
+  },
+  {
+    "params": {
+      "code": "def ("
+    },
+    "expect": {
+      "valid": false,
+      "line": 1
+    }
+  }
+]

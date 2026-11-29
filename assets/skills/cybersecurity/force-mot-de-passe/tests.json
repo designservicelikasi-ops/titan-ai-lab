@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "password": "azerty"
+    },
+    "expect": {
+      "bits": 0.0,
+      "level": "très faible"
+    }
+  },
+  {
+    "params": {
+      "password": "vT9#qLw2!zRk8@mX"
+    },
+    "expect": {
+      "level": "fort",
+      "length": 16
+    }
+  },
+  {
+    "params": {
+      "password": ""
+    },
+    "error": true
+  }
+]

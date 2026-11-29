@@ -1,0 +1,41 @@
+{
+  "name": "Seuil de rentabilité",
+  "category": "business",
+  "description": "Calcule le seuil de rentabilité à partir des coûts fixes, du prix de vente unitaire et du coût variable unitaire fournis.",
+  "triggers": [
+    "seuil de rentabilité",
+    "calcule le seuil de rentabilité",
+    "point mort",
+    "combien de ventes pour être rentable"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "fixed": {
+      "type": "number",
+      "required": true,
+      "patterns": [
+        "(?:co[uû]ts?|charges?|frais)\\s+fixes?\\D{0,20}?(\\d[\\d  ]*(?:[.,]\\d+)?)"
+      ]
+    },
+    "price": {
+      "type": "number",
+      "required": true,
+      "patterns": [
+        "prix\\D{0,30}?(\\d[\\d  ]*(?:[.,]\\d+)?)"
+      ]
+    },
+    "variable": {
+      "type": "number",
+      "required": true,
+      "patterns": [
+        "(?:co[uû]ts?|charges?)\\s+variables?\\D{0,25}?(\\d[\\d  ]*(?:[.,]\\d+)?)"
+      ]
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Calcul arithmétique sur les chiffres fournis : ce n'est pas une prévision.",
+    "Un seul produit."
+  ],
+  "dependencies": []
+}

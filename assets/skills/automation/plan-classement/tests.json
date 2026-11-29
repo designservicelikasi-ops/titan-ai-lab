@@ -1,0 +1,34 @@
+[
+  {
+    "params": {
+      "files": [
+        "a.PDF",
+        "b.py",
+        "c"
+      ]
+    },
+    "expect": {
+      "plan": {
+        "Documents": [
+          "a.PDF"
+        ],
+        "Code": [
+          "b.py"
+        ],
+        "Autres": [
+          "c"
+        ]
+      },
+      "total": 3
+    }
+  },
+  {
+    "params": {
+      "files": []
+    },
+    "expect": {
+      "total": 0,
+      "plan": {}
+    }
+  }
+]

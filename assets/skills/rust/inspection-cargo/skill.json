@@ -1,0 +1,22 @@
+{
+  "name": "Inspection Cargo.toml",
+  "category": "rust",
+  "description": "Lit un fichier Cargo.toml collé dans la demande : paquet, édition, dépendances et versions non fixées.",
+  "triggers": [
+    "analyse ce cargo.toml",
+    "inspection cargo toml",
+    "dépendances cargo"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "content": {
+      "type": "text",
+      "required": true
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Ne résout pas les versions et ne consulte pas crates.io."
+  ],
+  "dependencies": []
+}

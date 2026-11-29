@@ -1,0 +1,23 @@
+{
+  "name": "Analyse de code Python",
+  "category": "python",
+  "description": "Analyse du code source Python : fonctions, classes, imports, longueur et complexité, sans l'exécuter.",
+  "triggers": [
+    "analyse ce code python",
+    "analyse du code python",
+    "complexité du code python"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "code": {
+      "type": "text",
+      "required": true
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Complexité cyclomatique approchée.",
+    "Le code est lu, jamais exécuté."
+  ],
+  "dependencies": []
+}

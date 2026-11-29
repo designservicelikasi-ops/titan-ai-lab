@@ -1,0 +1,22 @@
+{
+  "name": "Plan de classement de fichiers",
+  "category": "automation",
+  "description": "Propose un plan de classement par type pour une liste de noms de fichiers, sans rien déplacer.",
+  "triggers": [
+    "plan de classement des fichiers",
+    "classe ces fichiers",
+    "comment ranger ces fichiers"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "files": {
+      "type": "list_string",
+      "required": true
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Plan uniquement : aucun fichier n'est modifié."
+  ],
+  "dependencies": []
+}

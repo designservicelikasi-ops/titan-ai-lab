@@ -1,0 +1,43 @@
+[
+  {
+    "params": {
+      "fixed": 1000,
+      "price": 50,
+      "variable": 30
+    },
+    "expect": {
+      "reachable": true,
+      "units": 50,
+      "revenue": 2500,
+      "margin_rate": 0.4
+    }
+  },
+  {
+    "params": {
+      "fixed": 100,
+      "price": 3,
+      "variable": 2.7
+    },
+    "expect": {
+      "units": 334
+    }
+  },
+  {
+    "params": {
+      "fixed": 100,
+      "price": 5,
+      "variable": 6
+    },
+    "expect": {
+      "reachable": false
+    }
+  },
+  {
+    "params": {
+      "fixed": -1,
+      "price": 5,
+      "variable": 6
+    },
+    "error": true
+  }
+]

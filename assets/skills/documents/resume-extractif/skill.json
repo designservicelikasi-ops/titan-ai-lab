@@ -1,0 +1,27 @@
+{
+  "name": "Résumé extractif",
+  "category": "documents",
+  "description": "Résume un texte en sélectionnant ses phrases les plus représentatives, sans en reformuler aucune.",
+  "triggers": [
+    "résume ce texte",
+    "résumé du texte",
+    "résume le texte suivant"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "sentences": {
+      "type": "integer",
+      "required": false,
+      "default": 3
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Résumé extractif : qualité variable sur les textes très courts ou les listes."
+  ],
+  "dependencies": []
+}

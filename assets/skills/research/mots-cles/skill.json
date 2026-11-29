@@ -1,0 +1,27 @@
+{
+  "name": "Extraction de mots-clés",
+  "category": "research",
+  "description": "Extrait les mots-clés les plus fréquents d'un texte français ou anglais.",
+  "triggers": [
+    "mots-clés du texte",
+    "extrais les mots clés",
+    "mots les plus fréquents"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "limit": {
+      "type": "integer",
+      "required": false,
+      "default": 10
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Fréquence simple, sans lemmatisation."
+  ],
+  "dependencies": []
+}

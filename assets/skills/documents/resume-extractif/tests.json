@@ -1,0 +1,25 @@
+[
+  {
+    "params": {
+      "text": "Le solaire produit de l'électricité. Il pleut. Le solaire produit de l'électricité propre et le solaire progresse.",
+      "sentences": 1
+    },
+    "expect": {
+      "kept": 1,
+      "original_sentences": 3,
+      "summary": {
+        "$contains": "solaire"
+      }
+    }
+  },
+  {
+    "params": {
+      "text": "",
+      "sentences": 2
+    },
+    "expect": {
+      "summary": "",
+      "original_sentences": 0
+    }
+  }
+]

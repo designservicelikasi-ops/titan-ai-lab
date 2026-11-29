@@ -1,0 +1,23 @@
+[
+  {
+    "params": {
+      "content": "[package]\nname='a'\nversion='0.1.0'\nedition='2021'\n[dependencies]\nserde='1'\nx='*'"
+    },
+    "expect": {
+      "name": "a",
+      "edition": "2021",
+      "unpinned": [
+        "x"
+      ],
+      "dependencies": {
+        "serde": "1"
+      }
+    }
+  },
+  {
+    "params": {
+      "content": "[["
+    },
+    "error": true
+  }
+]

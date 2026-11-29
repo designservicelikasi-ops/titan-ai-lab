@@ -1,0 +1,22 @@
+{
+  "name": "Détection de secrets",
+  "category": "cybersecurity",
+  "description": "Recherche des clés API, jetons et clés privées dans un texte et les affiche masqués.",
+  "triggers": [
+    "détecte les secrets",
+    "cherche des secrets dans ce texte",
+    "clés api dans ce texte"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Motifs connus uniquement : une absence de résultat ne prouve pas l'absence de secret."
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Audit HTML de base",
+  "category": "web-development",
+  "description": "Vérifie l'accessibilité et le référencement de base d'un document HTML collé dans la demande.",
+  "triggers": [
+    "audit html",
+    "audite ce html",
+    "vérifie ce html"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "html": {
+      "type": "text",
+      "required": true
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Contrôles statiques de base, ne remplace pas un audit WCAG."
+  ],
+  "dependencies": []
+}

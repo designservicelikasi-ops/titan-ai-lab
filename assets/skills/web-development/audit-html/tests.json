@@ -1,0 +1,19 @@
+[
+  {
+    "params": {
+      "html": "<html lang='fr'><head><title>a</title><meta name='viewport'><meta name='description'></head><h1>x</h1><img src=a alt=''></html>"
+    },
+    "expect": {
+      "issues": [],
+      "score": 100
+    }
+  },
+  {
+    "params": {
+      "html": "<img src=a><input type=text>"
+    },
+    "expect": {
+      "score": 16
+    }
+  }
+]

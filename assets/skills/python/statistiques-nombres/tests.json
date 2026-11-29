@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "expect": {
+      "count": 4,
+      "sum": 10,
+      "mean": 2.5,
+      "median": 2.5
+    }
+  },
+  {
+    "params": {
+      "numbers": [
+        5
+      ]
+    },
+    "expect": {
+      "stdev": 0.0,
+      "max": 5
+    }
+  },
+  {
+    "params": {
+      "numbers": []
+    },
+    "error": true
+  }
+]

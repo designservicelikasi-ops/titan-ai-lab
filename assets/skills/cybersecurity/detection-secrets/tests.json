@@ -1,0 +1,25 @@
+[
+  {
+    "params": {
+      "text": "a\npassword = exemple1"
+    },
+    "expect": {
+      "count": 1,
+      "secrets": [
+        {
+          "type": "password",
+          "line": 2,
+          "masked": "pass..."
+        }
+      ]
+    }
+  },
+  {
+    "params": {
+      "text": "rien ici"
+    },
+    "expect": {
+      "count": 0
+    }
+  }
+]

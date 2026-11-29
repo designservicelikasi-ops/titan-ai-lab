@@ -1,0 +1,22 @@
+{
+  "name": "Force d'un mot de passe",
+  "category": "cybersecurity",
+  "description": "Estime localement l'entropie d'un mot de passe entre guillemets.",
+  "triggers": [
+    "force du mot de passe",
+    "évalue ce mot de passe",
+    "solidité du mot de passe"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "password": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Estimation théorique ; ne consulte aucune base de fuites."
+  ],
+  "dependencies": []
+}

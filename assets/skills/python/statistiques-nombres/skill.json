@@ -1,0 +1,24 @@
+{
+  "name": "Statistiques d'une liste de nombres",
+  "category": "python",
+  "description": "Calcule effectif, somme, moyenne, médiane, minimum, maximum et écart type d'une liste de nombres.",
+  "triggers": [
+    "statistiques de la liste",
+    "moyenne et médiane de la liste",
+    "calcule la moyenne",
+    "calcule la médiane"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "numbers": {
+      "type": "list_number",
+      "required": true
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Écart type d'échantillon (n-1).",
+    "Mettre la liste entre crochets : [1, 2, 3]."
+  ],
+  "dependencies": []
+}

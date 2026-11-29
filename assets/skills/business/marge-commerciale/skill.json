@@ -1,0 +1,33 @@
+{
+  "name": "Marge commerciale",
+  "category": "business",
+  "description": "Calcule la marge, le taux de marge et le taux de marque à partir d'un coût d'achat et d'un prix de vente.",
+  "triggers": [
+    "marge commerciale",
+    "taux de marge",
+    "taux de marque",
+    "calcule la marge"
+  ],
+  "version": "1.0.0",
+  "params": {
+    "cost": {
+      "type": "number",
+      "required": true,
+      "patterns": [
+        "(?:co[uû]t|achat)\\D{0,25}?(\\d[\\d  ]*(?:[.,]\\d+)?)"
+      ]
+    },
+    "price": {
+      "type": "number",
+      "required": true,
+      "patterns": [
+        "(?:prix|vente|vendu)\\D{0,25}?(\\d[\\d  ]*(?:[.,]\\d+)?)"
+      ]
+    }
+  },
+  "examples": [],
+  "limits": [
+    "Hors taxes."
+  ],
+  "dependencies": []
+}

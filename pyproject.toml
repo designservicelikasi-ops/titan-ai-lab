@@ -42,4 +42,4 @@ target-version = "py312"
 exclude = ["assets/skills", ".venv", "build", "dist"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
-ignore = ["E501", "B008", "B904"]
+ignore = ["E501", "UP031", "B008", "B904"]
