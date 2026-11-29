@@ -45,3 +45,10 @@ Format : reproduction → cause → correction → preuve de retest.
 - **Retest** : `test_scenario_settings_persist_and_background_events_keep_edits`.
 
 ## ISSUE-011 — Heures affichées en UTC, « & » absent du menu, nombres au format anglais — CORRIGÉ
+
+## ISSUE-012 — Évasions du bac à sable (auto-audit) — CORRIGÉ
+- **Reproduction** : lecture de fichiers via `sqlite3`, écriture via `dbm`, processus via `_posixsubprocess.fork_exec`, `mkfifo` ; désactivation du crochet par la frame de l'exception ; remplacement de `posixpath` ; chemins relatifs à un descripteur de dossier.
+- **Cause** : certains modules C n'émettent pas d'événement d'audit ; le crochet exposait un état modifiable et dépendait de modules modifiables.
+- **Correction** : crochet dans un espace de noms privé, types exacts, arrêt du processus en cas de violation, modules natifs retirés, descripteurs de dossiers et liens interdits, inspection statique étendue.
+- **Retest** : `test_sandbox_resists_escape` (16 attaques × 2 moteurs), `test_sandbox_allows_ordinary_work`.
+- **Risque résiduel** : métadonnées (taille, existence) lisibles ; un exploit natif reste possible.

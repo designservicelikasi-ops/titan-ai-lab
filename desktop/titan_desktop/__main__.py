@@ -22,8 +22,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--smoke", type=Path, metavar="JSON", help="ouvre toutes les pages, écrit un rapport et quitte (contrôle d'installation)")
     a = p.parse_args(argv)
 
-    from PySide6.QtGui import QIcon
-    from PySide6.QtWidgets import QApplication, QMessageBox
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QColor, QIcon, QPixmap
+    from PySide6.QtWidgets import QApplication, QMessageBox, QSplashScreen
     from titan.config import resource_root
     from titan.kernel import AlreadyRunning, Kernel
 
@@ -35,6 +36,10 @@ def main(argv: list[str] | None = None) -> int:
     icon = resource_root() / "assets" / "icon.png"
     if icon.exists():
         app.setWindowIcon(QIcon(str(icon)))
+    splash = QSplashScreen(QPixmap(str(icon)) if icon.exists() else QPixmap(256, 256))
+    splash.show()
+    splash.showMessage("Ouverture…", Qt.AlignmentFlag.AlignBottom | Qt.AlignmentFlag.AlignHCenter, QColor(theme.TEXT))
+    app.processEvents()
     try:
         k = Kernel(a.home, background=True)
     except AlreadyRunning as e:
@@ -42,9 +47,13 @@ def main(argv: list[str] | None = None) -> int:
             QMessageBox.information(None, "TITAN AI LAB", str(e))
         return 3
     try:
+        if not k.settings.get("first_run_done"):
+            splash.showMessage("Test des compétences…", Qt.AlignmentFlag.AlignBottom | Qt.AlignmentFlag.AlignHCenter, QColor(theme.TEXT))
+            app.processEvents()
         first = k.first_run()
         win = MainWindow(k)
         win.show()
+        splash.finish(win)
         app.processEvents()
         ready = time.perf_counter() - started
         if a.smoke:

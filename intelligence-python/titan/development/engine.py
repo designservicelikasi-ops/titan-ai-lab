@@ -25,7 +25,7 @@ from ..utils import dumps, new_id, now, sha256_text, slugify
 MAX_ATTEMPTS = 5
 EXTENSIONS = {".py", ".md", ".txt", ".json", ".csv", ".html", ".css", ".js", ".toml"}
 
-BUILD_PROMPT = """Tu es {name}, ingénieur logiciel. Réalise cet objectif en Python 3.12, bibliothèque standard uniquement, sans réseau, sans sous-processus, sans eval/exec, sans modules sys, ctypes ou importlib.
+BUILD_PROMPT = """Tu es {name}, ingénieur logiciel. Réalise cet objectif en Python 3.12, bibliothèque standard uniquement, sans réseau, sans sous-processus, sans eval/exec, sans modules sys, sqlite3, ctypes ou importlib, sans threads, sans unittest.mock.
 Objectif : {goal}
 {context}
 Réponds UNIQUEMENT par un objet JSON :

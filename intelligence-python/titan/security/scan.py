@@ -46,8 +46,9 @@ def redact(text: str) -> str:
 
 # -- Python source inspection -------------------------------------------------------------------
 _NET = {"socket", "ssl", "http", "urllib", "ftplib", "smtplib", "poplib", "imaplib", "telnetlib", "requests", "httpx", "aiohttp", "websocket", "websockets", "xmlrpc", "socketserver", "asyncio"}
-_PROC = {"subprocess", "multiprocessing", "pty"}
-_LOW = {"ctypes", "cffi", "_ctypes", "winreg", "msvcrt", "gc", "inspect", "importlib", "imp", "runpy", "code", "codeop", "marshal", "pickle", "shelve", "dill", "builtins", "sys", "signal", "mmap", "resource"}
+_PROC = {"subprocess", "multiprocessing", "pty", "webbrowser"}
+_LOW = {"ctypes", "cffi", "_ctypes", "winreg", "msvcrt", "gc", "inspect", "importlib", "imp", "runpy", "code", "codeop", "marshal", "pickle", "shelve", "dill", "builtins", "sys", "signal", "mmap", "resource", "sqlite3", "dbm", "posix", "nt", "fcntl", "termios", "traceback"}
+_FRAMES = {"tb_frame", "f_back", "f_globals", "f_locals", "f_builtins", "gi_frame", "cr_frame", "ag_frame", "cell_contents", "func_globals"}
 _OS_CALLS = {"system", "popen", "fork", "forkpty", "kill", "killpg", "execv", "execve", "execl", "execle", "execlp", "execvp", "spawnl", "spawnv", "spawnve", "startfile", "posix_spawn", "environ", "getenv", "putenv"}
 _BUILTINS = {"eval", "exec", "compile", "__import__", "globals", "locals", "vars", "breakpoint", "input"}
 
@@ -77,7 +78,7 @@ def inspect_python(source: str, allow: Iterable[str] = ()) -> list[Finding]:
             out.append(Finding("network", line, f"module réseau {root}"))
         elif root in _PROC and "subprocess" not in allow:
             out.append(Finding("subprocess", line, f"module de processus {root}"))
-        elif root in _LOW:
+        elif root in _LOW or (root.startswith("_") and root != "__future__"):
             out.append(Finding("low-level", line, f"module interdit {root}"))
 
     for node in ast.walk(tree):
@@ -92,10 +93,20 @@ def inspect_python(source: str, allow: Iterable[str] = ()) -> list[Finding]:
         elif isinstance(node, ast.Attribute):
             if node.attr.startswith("__") and node.attr.endswith("__") and node.attr not in {"__init__", "__name__", "__doc__", "__class__", "__dict__", "__len__", "__str__", "__file__", "__post_init__"}:
                 out.append(Finding("dunder", line, f"accès à {node.attr}"))
+            if node.attr in _FRAMES:
+                out.append(Finding("frame", line, f"accès à {node.attr}"))
+            if node.attr in ("sys", "modules", "builtins") and isinstance(node.value, (ast.Name, ast.Attribute)):
+                out.append(Finding("low-level", line, f"accès indirect à {node.attr}"))
             if isinstance(node.value, ast.Name) and node.value.id == "os" and node.attr in _OS_CALLS:
                 out.append(Finding("os-call", line, f"os.{node.attr}"))
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _BUILTINS:
             out.append(Finding("builtin", line, f"appel à {node.func.id}()"))
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("getattr", "setattr", "delattr"):
+            key = node.args[1] if len(node.args) > 1 else None
+            if not (isinstance(key, ast.Constant) and isinstance(key.value, str) and not key.value.startswith("_") and key.value not in _FRAMES):
+                out.append(Finding("dynamic-attribute", line, f"{node.func.id}() avec un nom dynamique ou réservé"))
+        elif isinstance(node, ast.Name) and node.id in ("__builtins__", "__loader__", "__spec__"):
+            out.append(Finding("builtin", line, f"accès à {node.id}"))
     return out
 
 

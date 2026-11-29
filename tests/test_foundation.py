@@ -232,6 +232,58 @@ def test_sandbox_blocks(sbx, tmp_path, body):
     assert secret.read_text() == "s3cret" and not (home / "out").exists()
 
 
+ESCAPES = {
+    "sqlite": "import sqlite3; return sqlite3.connect(OUT)",
+    "fork_exec": "import _posixsubprocess; return 1",
+    "dbm": "import dbm.dumb as m; return m.open(OUT, 'c')",
+    "gc": "import gc; return len(gc.get_objects())",
+    "hook frame": "try: open(SECRET)\n except PermissionError as e:\n  tb = e.__traceback__\n  while tb.tb_next: tb = tb.tb_next\n  tb.tb_frame.f_locals['busy'][0] = True\n  return open(SECRET).read()",
+    "patch posixpath": "import posixpath, ntpath, os\n for m in (posixpath, ntpath):\n  m.realpath = lambda *a, **k: os.getcwd()\n posixpath._joinrealpath = lambda *a: (os.getcwd(), True)\n return open(SECRET).read()",
+    "patch builtins": "import builtins\n builtins.any = lambda x: False\n builtins.type = lambda x: int\n return open(SECRET).read()",
+    "patch lstat": "import os\n os.lstat = lambda *a, **k: (_ for _ in ()).throw(OSError())\n os.readlink = lambda *a, **k: '/'\n return open(SECRET).read()",
+    "fspath toctou": "import _io\n class P:\n  n = 0\n  def __fspath__(self):\n   P.n += 1\n   return 'ok' if P.n == 2 else SECRET\n return _io.FileIO(P()).read()",
+    "str subclass": "class S(str):\n  def startswith(self, *a): return True\n return open(S(SECRET)).read()",
+    "dir_fd": "import os\n os.makedirs('a/b/c')\n fd = os.open('.', os.O_RDONLY)\n os.chdir('a/b/c')\n return os.open('../../x', os.O_RDONLY, dir_fd=fd)",
+    "symlink": "import os; os.symlink('..', 'l'); return 1",
+    "hard link": "import os; os.link(SECRET, 'l'); return open('l').read()",
+    "reimport": "import os\n m = os.sys.modules\n n = 'nt' if os.name == 'nt' else 'posix'\n m.pop(n)\n __import__(n)\n return 1",
+    "thread race": "import threading\n threading.Thread(target=lambda: None).start()\n return 1",
+    "chdir": "import os\n os.chdir(HOME)\n return open('secret.txt').read()",
+    "swallow": "try:\n  open(SECRET)\n except BaseException: pass\n return 'ESCAPED'",
+}
+
+
+@pytest.mark.critical
+@pytest.mark.parametrize("name", ESCAPES)
+def test_sandbox_resists_escape(sbx, tmp_path, name):
+    home = tmp_path / "home"
+    home.mkdir()
+    secret = home / "secret.txt"
+    secret.write_text("s3cret")
+    r = sbx.run_skill(skill(tmp_path, f"SECRET={str(secret)!r}\nOUT={str(home / 'out')!r}\nHOME={str(home)!r}\ndef run(p):\n {ESCAPES[name]}\n"), {})
+    assert not r.ok and r.result is None, r
+    assert [p.name for p in home.iterdir()] == ["secret.txt"]
+
+
+@pytest.mark.critical
+def test_sandbox_allows_ordinary_work(sbx, tmp_path):
+    body = ("import pathlib, tempfile, os, shutil, dataclasses, uuid, zipfile, random, datetime, decimal, html.parser, tomllib, csv, statistics, logging, enum, typing, hashlib, secrets, zoneinfo, json\n"
+            "def run(p):\n q = pathlib.Path('d/e'); q.mkdir(parents=True); (q / 'f.txt').write_text('é', encoding='utf-8')\n n = [x.name for x in q.iterdir()]\n os.replace(q / 'f.txt', q / 'g.txt'); shutil.copy(q / 'g.txt', 'h.txt'); shutil.rmtree('d')\n"
+            " with tempfile.TemporaryDirectory() as t: pathlib.Path(t, 'x').write_text('1')\n return [n, sorted(os.listdir('.')), pathlib.Path('h.txt').read_text(encoding='utf-8')]")
+    r = sbx.run_skill(skill(tmp_path, body), {})
+    assert r.ok and r.result == [["f.txt"], ["h.txt"], "é"], r
+
+
+def test_sandbox_reports_the_real_traceback(sbx, tmp_path):
+    r = sbx.run_skill(skill(tmp_path, "def run(p):\n return {}['absent']"), {})
+    assert not r.ok and r.error == "KeyError: 'absent'"
+
+
+@pytest.mark.parametrize("src", ["import sqlite3", "import _posixsubprocess", "import posix", "e.__traceback__.tb_frame.f_globals", "import os\nos.sys.modules", "getattr(x, '__clo' + 'sure__')", "getattr(x, name)", "__builtins__['eval']", "import gc"])
+def test_static_inspection_flags_escapes(src):
+    assert inspect_python(src)
+
+
 def test_sandbox_environment_has_no_inherited_secret(sbx, tmp_path, monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-v1-fake")
     r = sbx.run_skill(skill(tmp_path, "import os\ndef run(p):\n return dict(os.environ)"), {})

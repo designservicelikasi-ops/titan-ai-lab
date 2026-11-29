@@ -58,7 +58,7 @@ class Sandbox:
             policy.write_text(json.dumps({
                 "write_roots": [str(scratch), *[str(p) for p in (write_roots or [])]],
                 "read_roots": [*_interpreter_roots(), str(code_root), str(cwd), *[str(p) for p in (read_roots or [])]],
-                "network": network, "subprocess": False, "cpu_seconds": max(1, int(timeout) + 1),
+                "code_root": str(code_root), "network": network, "cpu_seconds": max(1, int(timeout) + 1),
             }), encoding="utf-8")
             program, prefix = self.command()
             env = {"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "TMPDIR": str(scratch), "TEMP": str(scratch), "TMP": str(scratch), "HOME": str(scratch), "PYTHONHASHSEED": "0"}
