@@ -317,6 +317,14 @@ def test_only_the_user_authority_can_grant_or_decide(perms):
 
 
 @pytest.mark.critical
+def test_user_context_needs_the_real_authority(perms):
+    e, user = perms
+    e.check(Context("user", authority=user), Permission.FINANCIAL_ACTION, "payment", "10")
+    with pytest.raises(PermissionDenied):
+        e.check(Context("user", authority=type(user)()), Permission.READ, "read")
+
+
+@pytest.mark.critical
 def test_untrusted_content_removes_automatic_execution(perms):
     e, _ = perms
     e.check(Context("a"), Permission.EXECUTE, "run_script", "x.py")

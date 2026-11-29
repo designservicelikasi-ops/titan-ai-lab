@@ -49,6 +49,7 @@ class Context:
     mission_id: str | None = None
     tainted: bool = False  # True once untrusted content (web, document) entered the conversation
     allowed: frozenset[Permission] | None = None  # mission-level restriction
+    authority: UserAuthority | None = None  # set only by the interface, for an action the user performs themselves
 
 
 class PermissionEngine:
@@ -85,6 +86,9 @@ class PermissionEngine:
 
     def check(self, ctx: Context, permission: Permission, action: str, detail: str = "") -> None:
         """Return silently when allowed, otherwise raise PermissionDenied or ApprovalRequired."""
+        if ctx.authority is not None:
+            self._require_user(ctx.authority)
+            return
         if permission not in self.granted(ctx.agent_id):
             self.bus.publish("security.denied", agent_id=ctx.agent_id, permission=permission, action=action, detail=detail)
             raise PermissionDenied(f"{ctx.agent_id} n'a pas la permission {permission} ({action})")

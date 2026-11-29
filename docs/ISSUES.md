@@ -33,3 +33,15 @@ Format : reproduction → cause → correction → preuve de retest.
 
 ## ISSUE-007 — Une mission interrompue pendant sa dernière tentative plantait à la reprise — CORRIGÉ
 - **Correction** : une tentative interrompue n'est plus comptée ; une étape en échec arrête les suivantes (SKIPPED). **Retest** : `test_recovery_after_kill_9`, `test_mission_failure_is_reported_and_stops`.
+
+## ISSUE-008 — Barres des graphiques non remplies — CORRIGÉ
+- **Reproduction** : seul le sommet arrondi des barres apparaissait (règle de remplissage pair-impair). Détecté par inspection visuelle.
+- **Correction** : remplissage `WindingFill`. **Retest** : `test_charts_really_paint_their_marks` compte les pixels réellement peints.
+
+## ISSUE-009 — Arrêt d'urgence rogné et pages débordantes sous 900 px — CORRIGÉ
+- **Correction** : lignes qui se replient (`Flow`), barre d'état adaptative. **Retest** : `test_responsive_no_clipped_button` à 1320, 1024 et 780 px sur les 19 pages.
+
+## ISSUE-010 — Un événement d'arrière-plan effaçait les réglages en cours de saisie — CORRIGÉ
+- **Retest** : `test_scenario_settings_persist_and_background_events_keep_edits`.
+
+## ISSUE-011 — Heures affichées en UTC, « & » absent du menu, nombres au format anglais — CORRIGÉ
