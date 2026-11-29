@@ -13,3 +13,23 @@ Format : reproduction → cause → correction → preuve de retest.
 - **Cause** : la détection de risque comparait des racines de mots ; « achat » et « achète » se confondaient.
 - **Correction** : détection des formes verbales d'action (`intelligence_router/router.py`) ; le contenu cité ou collé n'est plus pris pour une instruction.
 - **Retest** : 9 cas `test_risk_detects_actions_not_nouns` + suite du routeur.
+
+## ISSUE-003 — Une étape pouvait être confiée à un agent ignorant une compétence détenue par un autre — CORRIGÉ
+- **Reproduction** : mission « Calcule la moyenne de la liste [1, 2, 3] » attribuée à TITAN THREE et mise en attente d'API alors que TITAN TWO sait l'exécuter localement.
+- **Cause** : attribution par domaine uniquement.
+- **Correction** : `AgentRuntime.best_agent` consulte les cerveaux avant d'attribuer.
+- **Retest** : `test_subtask_goes_to_the_agent_that_knows`, `test_mission_full_cycle_local`, `test_parallel_missions`.
+
+## ISSUE-004 — Une compétence vaguement similaire captait la demande en mode HYBRID — CORRIGÉ
+- **Reproduction** : « Analyse le fichier evil.txt » → réponse « il me manque : code ».
+- **Correction** : complétion de paramètres réservée aux compétences au-dessus du seuil de correspondance.
+- **Retest** : `test_vaguely_similar_skill_does_not_capture_request`.
+
+## ISSUE-005 — Les listes numérotées produisaient une étape « 1 » — CORRIGÉ
+- **Correction** : le point d'une numérotation n'est plus un séparateur. **Retest** : `test_decomposition`.
+
+## ISSUE-006 — L'autodiagnostic gonflait les statistiques de l'agent — CORRIGÉ
+- **Correction** : exécution sans enregistrement. **Retest** : `test_diagnostics_do_not_pollute_statistics_and_detect_failures`.
+
+## ISSUE-007 — Une mission interrompue pendant sa dernière tentative plantait à la reprise — CORRIGÉ
+- **Correction** : une tentative interrompue n'est plus comptée ; une étape en échec arrête les suivantes (SKIPPED). **Retest** : `test_recovery_after_kill_9`, `test_mission_failure_is_reported_and_stops`.
