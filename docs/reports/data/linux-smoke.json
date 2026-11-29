@@ -1,0 +1,130 @@
+{
+ "version": "0.9.0",
+ "core": "rust",
+ "frozen": true,
+ "platform": "offscreen",
+ "font": "DejaVu Sans",
+ "startup_ms": 3765,
+ "pages_ms": {
+  "Overview": 16.7,
+  "Command Center": 28.3,
+  "AI Agents": 37.9,
+  "Competition Arena": 21.8,
+  "Mission Center": 84.9,
+  "Learning Center": 29.4,
+  "Skill Factory": 33.9,
+  "Memory Center": 34.1,
+  "Brain Center": 66.7,
+  "Evolution Center": 40.9,
+  "Business Intelligence": 56.9,
+  "Execution Center": 88.5,
+  "Research Lab": 21.6,
+  "Document Analyzer": 30.5,
+  "Finance Center": 34.8,
+  "Cloud Center": 32.0,
+  "Activity Center": 65.7,
+  "QA & Diagnostics": 26.5,
+  "Settings": 90.7
+ },
+ "rss_mb": 192.4,
+ "assistant": "Thémis",
+ "diagnostics": [
+  {
+   "name": "Base de données",
+   "status": "PASS",
+   "detail": "schéma v3, intégrité vérifiée",
+   "ms": 0
+  },
+  {
+   "name": "Recherche plein texte",
+   "status": "PASS",
+   "detail": "index FTS5 opérationnel",
+   "ms": 8
+  },
+  {
+   "name": "Cerveaux",
+   "status": "PASS",
+   "detail": "3 cerveaux indépendants intègres",
+   "ms": 1
+  },
+  {
+   "name": "Cœur natif",
+   "status": "PASS",
+   "detail": "moteur rust, 4 processeurs",
+   "ms": 0
+  },
+  {
+   "name": "Bac à sable",
+   "status": "PASS",
+   "detail": "exécution isolée en 76 ms, réseau bloqué",
+   "ms": 461
+  },
+  {
+   "name": "Compétences",
+   "status": "PASS",
+   "detail": "11 compétences validées ; « Marge commerciale » retestée 2/2",
+   "ms": 161
+  },
+  {
+   "name": "Routeur local",
+   "status": "PASS",
+   "detail": "tâche connue → INTERNAL, tâche inconnue → EXTERNAL",
+   "ms": 2
+  },
+  {
+   "name": "Exécution hors ligne",
+   "status": "PASS",
+   "detail": "résultat exact sans aucun appel API (79 ms)",
+   "ms": 79
+  },
+  {
+   "name": "Permissions",
+   "status": "PASS",
+   "detail": "action financière refusée sans autorisation",
+   "ms": 0
+  },
+  {
+   "name": "Coffre de secrets",
+   "status": "PASS",
+   "detail": "chiffrement et relecture vérifiés",
+   "ms": 1
+  },
+  {
+   "name": "Sauvegarde",
+   "status": "PASS",
+   "detail": "titan-20261129T184504733.db (244 Ko) relue avec succès",
+   "ms": 2
+  },
+  {
+   "name": "Espace disque",
+   "status": "PASS",
+   "detail": "90.0 Go libres",
+   "ms": 0
+  },
+  {
+   "name": "OpenRouter",
+   "status": "BLOCKED",
+   "detail": "aucune clé configurée (Paramètres)",
+   "ms": 0
+  },
+  {
+   "name": "Cloud",
+   "status": "BLOCKED",
+   "detail": "aucun serveur configuré (optionnel)",
+   "ms": 0
+  },
+  {
+   "name": "Navigateur",
+   "status": "PASS",
+   "detail": "navigateur lancé : chromium 158.0.8127.36",
+   "ms": 1340
+  },
+  {
+   "name": "Voix (dictée)",
+   "status": "BLOCKED",
+   "detail": "modèle vocal français non téléchargé (optionnel)",
+   "ms": 0
+  }
+ ],
+ "errors": []
+}

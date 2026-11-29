@@ -1,17 +1,17 @@
 {
   "version": "0.9.0",
-  "generated": "2026-11-29T15:27:02+00:00",
-  "commit": "305b624",
-  "verdict": "NON CERTIFIÉE — tests critiques bloqués : OR-3, PK-2, GH-1",
+  "generated": "2026-11-29T19:00:55+00:00",
+  "commit": "2302b51",
+  "verdict": "CONDITIONAL PASS",
   "stable_1_0_allowed": false,
   "tests": {
-    "total": 387,
-    "executed": 386,
-    "passed": 386,
+    "total": 388,
+    "executed": 388,
+    "passed": 388,
     "failed": 0,
-    "skipped": 1,
+    "skipped": 0,
     "pass_rate_of_executed": 1.0,
-    "pytest": 368,
+    "pytest": 369,
     "rust": 19
   },
   "features": [
@@ -27,7 +27,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -42,7 +42,7 @@
       "blocked": 0,
       "limits": "Le repli Python a un contrôle de commandes plus réduit.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -57,7 +57,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -72,7 +72,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -87,7 +87,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -102,7 +102,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -117,7 +117,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -132,7 +132,7 @@
       "blocked": 0,
       "limits": "Correspondance lexicale, sans modèle local : des reformulations éloignées passent par OpenRouter.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -147,7 +147,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -162,7 +162,7 @@
       "blocked": 0,
       "limits": "Testé avec un simulateur : ne remplace pas OR-3.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -177,7 +177,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -185,14 +185,14 @@
       "name": "OpenRouter : conversation et apprentissage réels",
       "critical": true,
       "implementation": "IMPLEMENTED",
-      "status": "BLOCKED",
-      "passed": 0,
+      "status": "PASS",
+      "passed": 1,
       "failed": 0,
-      "skipped": 1,
+      "skipped": 0,
       "blocked": 0,
-      "limits": "Nécessite une clé API.",
-      "problem": "test_external::test_real_openrouter_chat_and_learning TITAN_TEST_OPENROUTER_KEY not provided",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "limits": "Essai court avec un modèle gratuit : connexion et deux tâches. Nécessite une clé.",
+      "problem": "",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -207,7 +207,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -222,7 +222,7 @@
       "blocked": 0,
       "limits": "Agents évalués l'un après l'autre. Évaluation croisée réelle non testée sans clé.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -237,7 +237,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -252,7 +252,7 @@
       "blocked": 0,
       "limits": "Projets Python en bibliothèque standard. Pas d'installation de dépendances ni de génération Rust/JS testée. Qualité réelle liée au modèle : voir OR-3.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -267,7 +267,7 @@
       "blocked": 0,
       "limits": "11 compétences fournies, 8 catégories.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -282,7 +282,7 @@
       "blocked": 0,
       "limits": "Transcriptions audio/vidéo non importées automatiquement.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -297,7 +297,7 @@
       "blocked": 0,
       "limits": "Ouverture réelle d'applications non exécutée pendant les tests automatiques.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -312,7 +312,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -327,7 +327,7 @@
       "blocked": 0,
       "limits": "PDF scannés : pas de reconnaissance de caractères.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -342,7 +342,7 @@
       "blocked": 0,
       "limits": "Testé sur Chromium et un site local.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -357,7 +357,7 @@
       "blocked": 0,
       "limits": "Contradictions : heuristique à confirmer.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -372,7 +372,7 @@
       "blocked": 0,
       "limits": "Recherche par Wikipédia ou adresses fournies ; pas de moteur généraliste.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -387,7 +387,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -402,7 +402,7 @@
       "blocked": 0,
       "limits": "Collections synchronisées : mémoire, finances, rapports. Les cerveaux restent locaux.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -417,7 +417,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -432,7 +432,7 @@
       "blocked": 1,
       "limits": "Nécessite un serveur. Image Docker non construite ici.",
       "problem": "ext:vps aucune preuve : environnement ou service non disponible",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -447,7 +447,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -462,7 +462,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -477,7 +477,7 @@
       "blocked": 0,
       "limits": "Testée sur une voix de synthèse, pas sur un microphone.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -492,7 +492,7 @@
       "blocked": 1,
       "limits": "Écoute réelle à valider par l'utilisateur.",
       "problem": "ext:audio aucune preuve : environnement ou service non disponible",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -507,7 +507,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -522,7 +522,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -537,7 +537,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -552,7 +552,7 @@
       "blocked": 0,
       "limits": "Pas de test avec un lecteur d'écran.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -567,7 +567,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -582,7 +582,7 @@
       "blocked": 0,
       "limits": "Défense en profondeur : pas une frontière contre un exploit natif.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -597,7 +597,7 @@
       "blocked": 0,
       "limits": "Windows : DPAPI. Ailleurs : fichier de clé 0600.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -612,7 +612,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -627,7 +627,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -642,7 +642,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -657,7 +657,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -672,7 +672,7 @@
       "blocked": 0,
       "limits": "",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -687,7 +687,7 @@
       "blocked": 0,
       "limits": "Non signée.",
       "problem": "",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -695,14 +695,14 @@
       "name": "Installateur Windows construit et testé",
       "critical": true,
       "implementation": "IMPLEMENTED",
-      "status": "BLOCKED",
-      "passed": 0,
+      "status": "PASS",
+      "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "blocked": 1,
-      "limits": "Nécessite un environnement Windows (GitHub Actions prévu).",
-      "problem": "ext:windows-installer aucune preuve : environnement ou service non disponible",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "blocked": 0,
+      "limits": "Testé sur Windows Server 2025 (GitHub), pas sur un PC Windows 10/11 ; redémarrage du PC simulé ; non signé.",
+      "problem": "",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -710,14 +710,14 @@
       "name": "Version Linux construite et testée",
       "critical": false,
       "implementation": "IMPLEMENTED",
-      "status": "BLOCKED",
-      "passed": 0,
+      "status": "PASS",
+      "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "blocked": 1,
-      "limits": "Nécessite un environnement Linux (GitHub Actions prévu).",
-      "problem": "ext:linux aucune preuve : environnement ou service non disponible",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "blocked": 0,
+      "limits": "Testée sans écran sur Ubuntu 22.04 uniquement.",
+      "problem": "",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     },
     {
@@ -725,14 +725,14 @@
       "name": "Dépôt GitHub publié et vérifié",
       "critical": true,
       "implementation": "IMPLEMENTED",
-      "status": "BLOCKED",
-      "passed": 0,
+      "status": "PASS",
+      "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "blocked": 1,
-      "limits": "Nécessite l'autorisation du compte.",
-      "problem": "ext:github aucune preuve : environnement ou service non disponible",
-      "date": "2026-11-29T17:00:55.888208+02:00",
+      "blocked": 0,
+      "limits": "Aucune Release publiée à cette date.",
+      "problem": "",
+      "date": "2026-11-29T20:43:13.945313+02:00",
       "proof": "test-output (junit.xml, rust.log, evidence)"
     }
   ]

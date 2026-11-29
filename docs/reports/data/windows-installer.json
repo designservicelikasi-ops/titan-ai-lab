@@ -1,0 +1,51 @@
+{
+ "platform": "Microsoft Windows NT 10.0.26100.0",
+ "note": "PC restart is simulated by a new process",
+ "results": [
+  {
+   "detail": "374 MB",
+   "status": "PASS",
+   "name": "install"
+  },
+  {
+   "detail": "",
+   "status": "PASS",
+   "name": "desktop shortcut"
+  },
+  {
+   "detail": "",
+   "status": "PASS",
+   "name": "start menu"
+  },
+  {
+   "detail": "start 9691 ms, RAM 229.4 MB, display windows, font Segoe UI",
+   "status": "PASS",
+   "name": "first start, 19 pages, local agent"
+  },
+  {
+   "detail": "",
+   "status": "PASS",
+   "name": "database and brains created"
+  },
+  {
+   "detail": "",
+   "status": "PASS",
+   "name": "restart keeps data"
+  },
+  {
+   "detail": "",
+   "status": "PASS",
+   "name": "upgrade over existing"
+  },
+  {
+   "detail": "",
+   "status": "PASS",
+   "name": "repair after damage"
+  },
+  {
+   "detail": "program removed, user data kept",
+   "status": "PASS",
+   "name": "uninstall"
+  }
+ ]
+}

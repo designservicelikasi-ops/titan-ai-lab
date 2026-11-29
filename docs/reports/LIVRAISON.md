@@ -1,17 +1,18 @@
 # Rapport de livraison — TITAN AI LAB 0.9.0
 
-Date : 2026-11-29. Commit testé : `305b624`.
+Date : 2026-11-29. Commit testé : `2302b51`.
 
 ## A. Résumé exécutif
 
-- **Verdict : NON CERTIFIÉE — tests critiques bloqués : OR-3, PK-2, GH-1.** Ce n'est pas une version 1.0 stable.
-- Tests : 386 exécutés, 386 réussis, 0 échec, 1 ignoré (100% des tests exécutés).
-- Deuxième passage complet sur le même code : 363 réussis, 0 échec (4 tests réseau volontairement désactivés, plus le test OpenRouter).
-- Bloqués faute d'accès : OpenRouter réel (clé), installateur Windows (aucun Windows ici), publication GitHub (compte non connecté).
+- **Verdict : CONDITIONAL PASS.** Ce n'est pas une version 1.0 stable. Restent : serveur VPS (CL-3) et écoute réelle (VO-2) bloqués, dictée (VO-1) expérimentale.
+- Mac M1, réseau et OpenRouter réels : 388 tests exécutés (369 Python, 19 Rust), 388 réussis, 0 ignoré.
+- GitHub Actions ([CI](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296778979)) : 360 réussis, 0 échec, 9 ignorés (services externes) sur Windows Server 2025, Ubuntu et macOS ; PostgreSQL 4/4.
+- Premier passage sur GitHub (commit `9646560`) : 5 échecs Windows, 2 échecs Ubuntu. Corrigés : ISSUE-014 à 017.
+- [Installateur Windows](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296786048) : 9 étapes sur 9.
 
 ## B. Développement
 
-Architecture et décisions : [ARCHITECTURE.md](../ARCHITECTURE.md). Rust 1000 lignes, moteur Python 6390, interface 2671, cloud 317, tests 2951. Problèmes trouvés et corrigés : [ISSUES.md](../ISSUES.md) (13 entrées).
+Architecture et décisions : [ARCHITECTURE.md](../ARCHITECTURE.md). Rust 1000 lignes, moteur Python 6390, interface 2671, cloud 317, tests 2951. Problèmes trouvés et corrigés : [ISSUES.md](../ISSUES.md) (17 entrées).
 
 Non implémenté : reconnaissance de caractères, moteur de recherche web généraliste, génération de projets autres que Python, import automatique de transcriptions vidéo, synchronisation des cerveaux, signature de code.
 
@@ -20,18 +21,18 @@ Non implémenté : reconnaissance de caractères, moteur de recherche web géné
 | Test | Résultat | Preuve | Commentaire |
 |---|---|---|---|
 | Rust build et tests | PASS | data/rust.log | 19 tests, clippy sans avertissement |
-| Python tests | PASS | data/pytest.log | 368 tests |
+| Python tests | PASS | data/pytest.log | 369 tests, Mac M1 |
 | Brain persistence | PASS | test_brain_3, kill -9 | redémarrage et arrêt brutal réels |
 | OpenRouter simulé | PASS | pytest | ne remplace pas le test réel |
 | OpenRouter catalogue réel | PASS | test_real_openrouter_catalog | |
-| OpenRouter conversation réelle | BLOCKED | — | clé absente |
+| OpenRouter conversation réelle | PASS | test_real_openrouter_chat_and_learning | essai court : 2 appels, modèle gratuit, 0 $, sur le Mac. Pas exécuté sur GitHub (aucune clé) |
 | Offline execution | PASS | test_brain_4 | réseau coupé dans un vrai processus |
 | PostgreSQL réel | PASS | test_pg_* | |
 | Interface | PASS | test_ui.py | chaque bouton cliqué sur 19 pages |
-| Application autonome macOS | PASS | empaquetée puis exécutée | démarrage 12891 ms (premier) / 1679 ms, RAM 213.7 Mo, 19 pages, 0 erreur, copié hors du dépôt, sans Python ni variables d'environnement |
-| Windows installer | BLOCKED | — | scripts prêts, jamais exécutés |
-| Linux | BLOCKED | — | scripts prêts, jamais exécutés |
-| Workflows GitHub Actions | NON EXÉCUTÉ | — | écrits, jamais lancés |
+| Application autonome macOS | PASS | empaquetée puis exécutée | démarrage 12471 ms (premier) / 1694 ms, RAM 214.0 Mo, 19 pages, 0 erreur, copiée hors du dépôt, sans Python |
+| Windows installer | PASS | data/windows-installer.json | machine neuve, Windows Server 2025, affichage réel : premier démarrage 9691 ms, 229,4 Mo. Pas testé sur un PC Windows 10/11 ; redémarrage du PC simulé |
+| Linux | PASS | data/linux-smoke.json | Ubuntu 22.04 sans écran, 19 pages, 0 erreur |
+| Workflows GitHub Actions | PASS | [CI](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296778979), [installateurs](https://github.com/designservicelikasi-ops/titan-ai-lab/actions/runs/46296786048) | le job « openrouter-real » n'a testé que le catalogue |
 | Security | PASS | test_foundation.py | auto-audit, pas d'audit externe |
 
 ## D. Fonctionnalités
@@ -64,7 +65,7 @@ Réduction d'appels mesurée (test 9, **API simulée**, 5 tâches similaires) : 
 | Indexation de 300 fichiers | 117 ms | — |
 | Processeur au repos (moteur) | 0.0 % | — |
 
-Mesuré sur un Mac M1, pas sur le PC i5 8e génération visé : à remesurer dessus.
+Mesuré au commit `305b624` sur un Mac M1, pas sur le PC i5 8e génération visé : à remesurer dessus.
 
 ## G. Sécurité
 

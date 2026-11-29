@@ -1,16 +1,16 @@
 # Certification — TITAN AI LAB 0.9.0
 
-- Généré : 2026-11-29T15:27:02+00:00 — commit `305b624`
-- **Verdict : NON CERTIFIÉE — tests critiques bloqués : OR-3, PK-2, GH-1**
+- Généré : 2026-11-29T19:00:55+00:00 — commit `2302b51`
+- **Verdict : CONDITIONAL PASS**
 - Version stable 1.0 autorisée : non
 
 ## Tests
 
 | Total | Exécutés | Réussis | Échoués | Ignorés | Taux (exécutés) |
 |---|---|---|---|---|---|
-| 387 | 386 | 386 | 0 | 1 | 100.00% |
+| 388 | 388 | 388 | 0 | 0 | 100.00% |
 
-Pytest : 368 — Rust : 19. Les tests ignorés ne comptent pas comme réussis.
+Pytest : 369 — Rust : 19. Les tests ignorés ne comptent pas comme réussis.
 
 ## Fonctionnalités
 
@@ -27,7 +27,7 @@ Pytest : 368 — Rust : 19. Les tests ignorés ne comptent pas comme réussis.
 | RT-2 | Exécution locale hors ligne | oui | **PASS** | 1 | 0 | 0 | 0 |  |
 | OR-1 | OpenRouter : catalogue, gratuits d'abord, secours, retry, cache, quotas, journal (serveur simulé) | oui | **PASS** | 12 | 0 | 0 | 0 | Testé avec un simulateur : ne remplace pas OR-3. |
 | OR-2 | OpenRouter : catalogue réel |  | **PASS** | 1 | 0 | 0 | 0 |  |
-| OR-3 | OpenRouter : conversation et apprentissage réels | oui | **BLOCKED** | 0 | 0 | 1 | 0 | Nécessite une clé API. |
+| OR-3 | OpenRouter : conversation et apprentissage réels | oui | **PASS** | 1 | 0 | 0 | 0 | Essai court avec un modèle gratuit : connexion et deux tâches. Nécessite une clé. |
 | EV-1 | Brain Evolution : mesures et graphiques |  | **PASS** | 4 | 0 | 0 | 0 |  |
 | AR-1 | Competition Arena |  | **PASS** | 4 | 0 | 0 | 0 | Agents évalués l'un après l'autre. Évaluation croisée réelle non testée sans clé. |
 | MI-1 | Mission Engine : cycle, permissions, budget, reprise | oui | **PASS** | 11 | 0 | 0 | 0 |  |
@@ -61,9 +61,9 @@ Pytest : 368 — Rust : 19. Les tests ignorés ne comptent pas comme réussis.
 | QA-1 | Diagnostic intégré | oui | **PASS** | 2 | 0 | 0 | 0 |  |
 | AP-1 | API locale |  | **PASS** | 3 | 0 | 0 | 0 |  |
 | PK-1 | Application empaquetée autonome (macOS, cette machine) |  | **PASS** | 1 | 0 | 0 | 0 | Non signée. |
-| PK-2 | Installateur Windows construit et testé | oui | **BLOCKED** | 0 | 0 | 0 | 1 | Nécessite un environnement Windows (GitHub Actions prévu). |
-| PK-3 | Version Linux construite et testée |  | **BLOCKED** | 0 | 0 | 0 | 1 | Nécessite un environnement Linux (GitHub Actions prévu). |
-| GH-1 | Dépôt GitHub publié et vérifié | oui | **BLOCKED** | 0 | 0 | 0 | 1 | Nécessite l'autorisation du compte. |
+| PK-2 | Installateur Windows construit et testé | oui | **PASS** | 1 | 0 | 0 | 0 | Testé sur Windows Server 2025 (GitHub), pas sur un PC Windows 10/11 ; redémarrage du PC simulé ; non signé. |
+| PK-3 | Version Linux construite et testée |  | **PASS** | 1 | 0 | 0 | 0 | Testée sans écran sur Ubuntu 22.04 uniquement. |
+| GH-1 | Dépôt GitHub publié et vérifié | oui | **PASS** | 1 | 0 | 0 | 0 | Aucune Release publiée à cette date. |
 
 ## Échecs
 
@@ -71,7 +71,7 @@ Aucun.
 
 ## Tests ignorés
 
-- `test_external::test_real_openrouter_chat_and_learning` — TITAN_TEST_OPENROUTER_KEY not provided
+Aucun.
 
 ## Statuts
 

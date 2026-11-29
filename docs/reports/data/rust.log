@@ -1,4 +1,4 @@
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
      Running unittests src/lib.rs (target/debug/build/titan-core/1c1cc63a4e79b35d/out/titan_core-1c1cc63a4e79b35d)
 
 running 11 tests
@@ -7,14 +7,14 @@ test guard::tests::refuses_missing_cwd_and_nul ... ok
 test guard::tests::refuses_dangerous_programs_whatever_the_path_or_case ... ok
 test guard::tests::refuses_shells_and_recursive_deletes ... ok
 test files::tests::hashes_known_content ... ok
-test bus::tests::publishing_without_subscriber_does_not_fail ... ok
-test bus::tests::events_are_ordered_and_delivered ... ok
 test bus::tests::slow_subscriber_lags_instead_of_blocking ... ok
+test bus::tests::events_are_ordered_and_delivered ... ok
+test bus::tests::publishing_without_subscriber_does_not_fail ... ok
 test files::tests::scan_excludes_limits_and_rejects_files ... ok
 test metrics::tests::process_list_is_limited_and_sorted ... ok
 test metrics::tests::snapshot_reports_real_values ... ok
 
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 
      Running unittests src/main.rs (target/debug/build/titan-core/0b59ea4816184ed9/out/titan_core-0b59ea4816184ed9)
 
@@ -25,16 +25,16 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/ipc.rs (target/debug/build/titan-core/828b8028d0854923/out/ipc-828b8028d0854923)
 
 running 8 tests
-test cancel_stops_a_running_task_while_others_are_served ... ok
-test events_are_pushed_to_subscribers ... ok
 test ping_version_unknown_and_bad_json ... ok
-test output_is_bounded_and_stdin_forwarded ... ok
+test events_are_pushed_to_subscribers ... ok
+test cancel_stops_a_running_task_while_others_are_served ... ok
 test environment_is_not_inherited_and_guard_applies ... ok
+test output_is_bounded_and_stdin_forwarded ... ok
 test emergency_stop_blocks_until_reset ... ok
 test timeout_kills_the_process ... ok
 test closing_the_pipe_leaves_no_orphan ... ok
 
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s
 
    Doc-tests titan_core
 
