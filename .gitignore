@@ -1,0 +1,37 @@
+# Secrets and private data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.enc
+secret.key
+cookies*.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.dump
+titan-data/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+# Rust
+target/
+# Build outputs
+build/
+dist/
+*.spec.bak
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+# Local test output (curated reports live in docs/reports)
+test-output/
