@@ -42,8 +42,9 @@ class Sandbox:
 
     @staticmethod
     def command() -> tuple[str, list[str]]:
-        if is_frozen():  # the packaged application re-enters itself: no Python needed on the user's PC
-            return sys.executable, ["--titan-sandbox"]
+        if is_frozen():  # no Python is needed on the user's PC
+            twin = Path(sys.executable).with_name("titan-sandbox.exe" if os.name == "nt" else "titan-sandbox")
+            return (str(twin), []) if twin.exists() else (sys.executable, ["--titan-sandbox"])
         return sys.executable, ["-I", "-B", str(Path(sandbox_runner.__file__).resolve())]
 
     def _run(self, mode: str, target: Path, *, params: dict | None = None, args: list[str] | None = None, workdir: Path | None = None,

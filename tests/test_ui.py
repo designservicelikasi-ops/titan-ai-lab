@@ -371,6 +371,7 @@ def test_scenario_brain_learning_verification(ui, tmp_path):
     assert b.kn.rowCount() >= 1
     ui.d.save = str(tmp_path / "brain.json")
     assert "exporté" in click(ui, b, "Exporter en JSON") and json.loads((tmp_path / "brain.json").read_text(encoding="utf-8"))["knowledge"]
+    b.q.setText("")
     v = next(r for r in range(b.kn.rowCount()) if b.kn.item(r, 1).text() == "VERIFIED")
     pick(b.kn, v)
     assert "provenance" in click(ui, b, "Partager la connaissance")

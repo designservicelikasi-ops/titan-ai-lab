@@ -61,7 +61,7 @@ class ReportEngine:
         st = b.stats()
         lines = ["## État du cerveau", ""] + [f"- {k} : {v if v is not None else 'non mesuré'}" for k, v in st.items() if k != "agent_id"]
         lines += ["", "## Compétences", ""] + ([f"- {s['name']} v{s['version']} — {s['status']} ({s['tests_passed']}/{s['tests_total']} tests, {s['uses']} utilisations)" for s in b.skills()] or ["- Aucune."])
-        lines += ["", "## Dernières expériences", ""] + ([f"- {x['outcome']} ({x['mode']}) {x['task'][:120]}" for x in b.db.query("SELECT * FROM experience ORDER BY created_at DESC LIMIT 15")] or ["- Aucune."])
+        lines += ["", "## Dernières expériences", ""] + ([f"- {x['outcome']} ({x['mode']}) {x['task'][:120]}" for x in b.db.query("SELECT * FROM experience ORDER BY created_at DESC, rowid DESC LIMIT 15")] or ["- Aucune."])
         return self._save("agent", f"Rapport agent — {a['name']}", lines, st)
 
     def mission(self, mission_id: str) -> str:

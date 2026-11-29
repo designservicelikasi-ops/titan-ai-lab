@@ -113,7 +113,7 @@ class LearningPage(AgentPage):
 
     def refresh(self) -> None:
         self.sync_agents()
-        rows = self.brain.db.query("SELECT * FROM knowledge ORDER BY updated_at DESC LIMIT 200")
+        rows = self.brain.db.query("SELECT * FROM knowledge ORDER BY updated_at DESC, rowid DESC LIMIT 200")
         self.table.fill([(r["title"], r["domain"], r["status"], f"{r['confidence']:.2f}", r["source"]) for r in rows], [r["id"] for r in rows])
 
 
@@ -340,9 +340,9 @@ class BrainPage(AgentPage):
         self.stats[1].set(s["experiences"], f"{s['successes']} réussies")
         self.stats[2].set(s["skills"], f"{s['skills_validated']} validées")
         self.stats[3].set(s["strategies"])
-        kn = b.search(q, 100, ("VERIFIED", "UNVERIFIED", "DISPUTED", "OBSOLETE")) if q else b.db.query("SELECT * FROM knowledge ORDER BY updated_at DESC LIMIT 100")
+        kn = b.search(q, 100, ("VERIFIED", "UNVERIFIED", "DISPUTED", "OBSOLETE")) if q else b.db.query("SELECT * FROM knowledge ORDER BY updated_at DESC, rowid DESC LIMIT 100")
         self.kn.fill([(x["title"], x["status"], f"{x['confidence']:.2f}", x["content"], x["source"]) for x in kn], [x["id"] for x in kn])
-        xp = b.recall(q, 100) if q else b.db.query("SELECT * FROM experience ORDER BY created_at DESC LIMIT 100")
+        xp = b.recall(q, 100) if q else b.db.query("SELECT * FROM experience ORDER BY created_at DESC, rowid DESC LIMIT 100")
         self.xp.fill([(when(x["created_at"]), x["task"], x["mode"], x["outcome"], x["api_calls"], x["duration_ms"], x["error"]) for x in xp])
         sk = b.find_skills(q, 100) if q else b.skills()
         self.sk.fill([(x["name"], x["status"], x["uses"], x["successes"], x["origin_agent"]) for x in sk])
